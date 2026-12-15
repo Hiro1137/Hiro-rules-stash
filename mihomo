@@ -31,6 +31,9 @@ dns:
     - "+.jingdong.com"
     - "+.3.cn"
 
+    # Cloudflare Tunnel
+    - "+.argotunnel.com"
+
 # ==========================================
 # 代理策略组
 # ==========================================
@@ -459,6 +462,7 @@ rules: #!replace
   - DOMAIN-SUFFIX,prod.dl.playstation.net,DIRECT
   - GEOSITE,steam@cn,DIRECT
   - DOMAIN-SUFFIX,steamserver.net,DIRECT
+  - DOMAIN-SUFFIX,argotunnel.com,DIRECT
 
   # ===== Unity 中国镜像：只拦截编辑器下载 =====
   - DOMAIN,download.unitychina.cn,REJECT
