@@ -488,7 +488,6 @@ rules: #!replace
   - "RULE-SET,private_domain,DIRECT"
 
   # 指定代理域名
-  - "DOMAIN-SUFFIX,data.winudf.com,🚀 默认代理"
   - "DOMAIN-SUFFIX,yycloud.org,🚀 默认代理"
   - "DOMAIN-SUFFIX,yyg.ink,🚀 默认代理"
   - "RULE-SET,proxylite,🚀 默认代理"
