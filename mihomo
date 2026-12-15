@@ -1,4 +1,3 @@
-[YAML]
 name: Mihomo 分流规则转换版
 desc: 各分类直接提供 DIRECT 与独立全节点选择器，避免 include-all 忽略显式选项。
 # 使用 Stash 覆写语法；需搭配包含代理节点的主配置文件。
