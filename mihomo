@@ -1,12 +1,10 @@
 [YAML]
-#name: Mihomo 分流规则转换版
-#desc: 各分类直接提供 DIRECT 与独立全节点选择器，避免 include-all 忽略显式选项。
-# 使用 Stash 覆写语法；需搭配包含代理节点的主配置文件。
-# 注意：proxy-groups、rule-providers、rules 使用 #!replace，会替换主配置原有项。
 
 # ==========================================
-# DNS：国内 App 使用 Real-IP，其余沿用 Fake-IP
+# DNS：国内 App 及 Cloudflare Tunnel 使用 Real-IP
+# 其余域名仍使用 Fake-IP
 # ==========================================
+
 dns:
   fake-ip-filter-mode: blacklist
   fake-ip-filter+:
@@ -39,194 +37,134 @@ dns:
 # ==========================================
 # 代理策略组
 # ==========================================
+
 proxy-groups!:
-  # 默认代理可选择全部订阅节点
   - name: "🚀 默认代理"
     type: select
     include-all: true
-
-  - name: "🔀 📹 YouTube 节点"
-    type: select
-    include-all: true
+    proxies:
+      - "DIRECT"
 
   - name: "📹 YouTube"
     type: select
+    include-all: true
     proxies:
       - "🚀 默认代理"
-      - DIRECT
-      - "🔀 📹 YouTube 节点"
-
-  - name: "🔀 🍀 Google 节点"
-    type: select
-    include-all: true
+      - "DIRECT"
 
   - name: "🍀 Google"
     type: select
+    include-all: true
     proxies:
       - "🚀 默认代理"
-      - DIRECT
-      - "🔀 🍀 Google 节点"
-
-  - name: "🔀 🤖 AI 节点"
-    type: select
-    include-all: true
+      - "DIRECT"
 
   - name: "🤖 AI"
     type: select
+    include-all: true
     proxies:
       - "🚀 默认代理"
-      - DIRECT
-      - "🔀 🤖 AI 节点"
-
-  - name: "🔀 👨🏿‍💻 GitHub 节点"
-    type: select
-    include-all: true
+      - "DIRECT"
 
   - name: "👨🏿‍💻 GitHub"
     type: select
+    include-all: true
     proxies:
       - "🚀 默认代理"
-      - DIRECT
-      - "🔀 👨🏿‍💻 GitHub 节点"
-
-  - name: "🔀 🐬 OneDrive 节点"
-    type: select
-    include-all: true
+      - "DIRECT"
 
   - name: "🐬 OneDrive"
     type: select
+    include-all: true
     proxies:
       - "🚀 默认代理"
-      - DIRECT
-      - "🔀 🐬 OneDrive 节点"
-
-  - name: "🔀 🪟 Microsoft 节点"
-    type: select
-    include-all: true
+      - "DIRECT"
 
   - name: "🪟 Microsoft"
     type: select
+    include-all: true
     proxies:
       - "🚀 默认代理"
-      - DIRECT
-      - "🔀 🪟 Microsoft 节点"
-
-  - name: "🔀 🎵 TikTok 节点"
-    type: select
-    include-all: true
+      - "DIRECT"
 
   - name: "🎵 TikTok"
     type: select
+    include-all: true
     proxies:
       - "🚀 默认代理"
-      - DIRECT
-      - "🔀 🎵 TikTok 节点"
-
-  - name: "🔀 📱 Telegram 节点"
-    type: select
-    include-all: true
+      - "DIRECT"
 
   - name: "📱 Telegram"
     type: select
+    include-all: true
     proxies:
       - "🚀 默认代理"
-      - DIRECT
-      - "🔀 📱 Telegram 节点"
-
-  - name: "🔀 🎥 NETFLIX 节点"
-    type: select
-    include-all: true
+      - "DIRECT"
 
   - name: "🎥 NETFLIX"
     type: select
+    include-all: true
     proxies:
       - "🚀 默认代理"
-      - DIRECT
-      - "🔀 🎥 NETFLIX 节点"
-
-  - name: "🔀 ✨ Disney 节点"
-    type: select
-    include-all: true
+      - "DIRECT"
 
   - name: "✨ Disney"
     type: select
+    include-all: true
     proxies:
       - "🚀 默认代理"
-      - DIRECT
-      - "🔀 ✨ Disney 节点"
-
-  - name: "🔀 📺 HBO 节点"
-    type: select
-    include-all: true
+      - "DIRECT"
 
   - name: "📺 HBO"
     type: select
+    include-all: true
     proxies:
       - "🚀 默认代理"
-      - DIRECT
-      - "🔀 📺 HBO 节点"
-
-  - name: "🔀 🎧 Spotify 节点"
-    type: select
-    include-all: true
+      - "DIRECT"
 
   - name: "🎧 Spotify"
     type: select
+    include-all: true
     proxies:
       - "🚀 默认代理"
-      - DIRECT
-      - "🔀 🎧 Spotify 节点"
-
-  - name: "🔀 💵 PayPal 节点"
-    type: select
-    include-all: true
+      - "DIRECT"
 
   - name: "💵 PayPal"
     type: select
+    include-all: true
     proxies:
       - "🚀 默认代理"
-      - DIRECT
-      - "🔀 💵 PayPal 节点"
+      - "DIRECT"
 
   # Unity Hub / Editor
-  - name: "🔀 🎮 Unity 节点"
-    type: select
-    include-all: true
-
   - name: "🎮 Unity"
     type: select
+    include-all: true
     proxies:
       - "🚀 默认代理"
-      - DIRECT
-      - "🔀 🎮 Unity 节点"
-
-  - name: "🔀 🌍 国外网站 节点"
-    type: select
-    include-all: true
+      - "DIRECT"
 
   - name: "🌍 国外网站"
     type: select
+    include-all: true
     proxies:
       - "🚀 默认代理"
-      - DIRECT
-      - "🔀 🌍 国外网站 节点"
-
-  - name: "🔀 🐟 漏网之鱼 节点"
-    type: select
-    include-all: true
+      - "DIRECT"
 
   - name: "🐟 漏网之鱼"
     type: select
+    include-all: true
     proxies:
       - "🚀 默认代理"
-      - DIRECT
-      - "🔀 🐟 漏网之鱼 节点"
+      - "DIRECT"
 
 # ==========================================
 # 规则提供者
 # ==========================================
+
 rule-providers!:
   private_domain:
+    type: http
     interval: 86400
     behavior: domain
     format: mrs
@@ -234,6 +172,7 @@ rule-providers!:
     path: ./rule_provider/private_domain.mrs
 
   proxylite:
+    type: http
     interval: 86400
     behavior: classical
     format: text
@@ -241,6 +180,7 @@ rule-providers!:
     path: ./rule_provider/proxylite.list
 
   ChatGPT_Domain:
+    type: http
     interval: 86400
     behavior: domain
     format: mrs
@@ -248,6 +188,7 @@ rule-providers!:
     path: ./rule_provider/openai.mrs
 
   Claude_Domain:
+    type: http
     interval: 86400
     behavior: classical
     format: text
@@ -255,6 +196,7 @@ rule-providers!:
     path: ./rule_provider/Claude.list
 
   Meta_AI_Domain:
+    type: http
     interval: 86400
     behavior: classical
     format: text
@@ -262,6 +204,7 @@ rule-providers!:
     path: ./rule_provider/MetaAi.list
 
   Perplexity_Domain:
+    type: http
     interval: 86400
     behavior: domain
     format: mrs
@@ -269,6 +212,7 @@ rule-providers!:
     path: ./rule_provider/perplexity.mrs
 
   Copilot_Domain:
+    type: http
     interval: 86400
     behavior: classical
     format: text
@@ -276,6 +220,7 @@ rule-providers!:
     path: ./rule_provider/Copilot.list
 
   Gemini_Domain:
+    type: http
     interval: 86400
     behavior: classical
     format: text
@@ -283,6 +228,7 @@ rule-providers!:
     path: ./rule_provider/Gemini.list
 
   ai:
+    type: http
     interval: 86400
     behavior: domain
     format: mrs
@@ -290,6 +236,7 @@ rule-providers!:
     path: ./rule_provider/category-ai.mrs
 
   youtube_domain:
+    type: http
     interval: 86400
     behavior: domain
     format: mrs
@@ -297,6 +244,7 @@ rule-providers!:
     path: ./rule_provider/youtube.mrs
 
   google_domain:
+    type: http
     interval: 86400
     behavior: domain
     format: mrs
@@ -304,6 +252,7 @@ rule-providers!:
     path: ./rule_provider/google.mrs
 
   github_domain:
+    type: http
     interval: 86400
     behavior: domain
     format: mrs
@@ -311,6 +260,7 @@ rule-providers!:
     path: ./rule_provider/github.mrs
 
   telegram_domain:
+    type: http
     interval: 86400
     behavior: domain
     format: mrs
@@ -318,6 +268,7 @@ rule-providers!:
     path: ./rule_provider/telegram.mrs
 
   netflix_domain:
+    type: http
     interval: 86400
     behavior: domain
     format: mrs
@@ -325,6 +276,7 @@ rule-providers!:
     path: ./rule_provider/netflix.mrs
 
   Disney_Domain:
+    type: http
     interval: 86400
     behavior: domain
     format: mrs
@@ -332,6 +284,7 @@ rule-providers!:
     path: ./rule_provider/disney.mrs
 
   HBO_Domain:
+    type: http
     interval: 86400
     behavior: domain
     format: mrs
@@ -339,6 +292,7 @@ rule-providers!:
     path: ./rule_provider/hbo.mrs
 
   Spotify_Domain:
+    type: http
     interval: 86400
     behavior: domain
     format: mrs
@@ -346,6 +300,7 @@ rule-providers!:
     path: ./rule_provider/spotify.mrs
 
   paypal_domain:
+    type: http
     interval: 86400
     behavior: domain
     format: mrs
@@ -353,6 +308,7 @@ rule-providers!:
     path: ./rule_provider/paypal.mrs
 
   onedrive_domain:
+    type: http
     interval: 86400
     behavior: domain
     format: mrs
@@ -360,6 +316,7 @@ rule-providers!:
     path: ./rule_provider/onedrive.mrs
 
   microsoft_domain:
+    type: http
     interval: 86400
     behavior: domain
     format: mrs
@@ -367,6 +324,7 @@ rule-providers!:
     path: ./rule_provider/microsoft.mrs
 
   apple_domain:
+    type: http
     interval: 86400
     behavior: domain
     format: mrs
@@ -374,6 +332,7 @@ rule-providers!:
     path: ./rule_provider/apple.mrs
 
   tiktok_domain:
+    type: http
     interval: 86400
     behavior: domain
     format: mrs
@@ -381,6 +340,7 @@ rule-providers!:
     path: ./rule_provider/tiktok.mrs
 
   Globe_Domain:
+    type: http
     interval: 86400
     behavior: classical
     format: text
@@ -388,6 +348,7 @@ rule-providers!:
     path: ./rule_provider/Global.list
 
   GateFireWall_Domain:
+    type: http
     interval: 86400
     behavior: domain
     format: mrs
@@ -395,6 +356,7 @@ rule-providers!:
     path: ./rule_provider/gfw.mrs
 
   geolocation-!cn:
+    type: http
     interval: 86400
     behavior: domain
     format: mrs
@@ -402,6 +364,7 @@ rule-providers!:
     path: ./rule_provider/geolocation-!cn.mrs
 
   cn_domain:
+    type: http
     interval: 86400
     behavior: domain
     format: mrs
@@ -409,6 +372,7 @@ rule-providers!:
     path: ./rule_provider/cn.mrs
 
   private_ip:
+    type: http
     interval: 86400
     behavior: ipcidr
     format: mrs
@@ -416,6 +380,7 @@ rule-providers!:
     path: ./rule_provider/private_ip.mrs
 
   cn_ip:
+    type: http
     interval: 86400
     behavior: ipcidr
     format: mrs
@@ -423,6 +388,7 @@ rule-providers!:
     path: ./rule_provider/cn_ip.mrs
 
   google_ip:
+    type: http
     interval: 86400
     behavior: ipcidr
     format: mrs
@@ -430,6 +396,7 @@ rule-providers!:
     path: ./rule_provider/google_ip.mrs
 
   telegram_ip:
+    type: http
     interval: 86400
     behavior: ipcidr
     format: mrs
@@ -437,6 +404,7 @@ rule-providers!:
     path: ./rule_provider/telegram_ip.mrs
 
   netflix_ip:
+    type: http
     interval: 86400
     behavior: ipcidr
     format: mrs
@@ -444,6 +412,7 @@ rule-providers!:
     path: ./rule_provider/netflix_ip.mrs
 
   apple_ip:
+    type: http
     interval: 86400
     behavior: ipcidr
     format: mrs
@@ -453,6 +422,7 @@ rule-providers!:
 # ==========================================
 # 分流规则
 # ==========================================
+
 rules!:
   # 屏蔽 B 站 MCDN
   - DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT
