@@ -8,6 +8,7 @@
 # DNS：国内 App 使用 Real-IP，其余沿用 Fake-IP
 # ==========================================
 dns:
+  fake-ip-filter-mode: blacklist
   fake-ip-filter+:
     # Bilibili
     - "+.bilibili.com"
