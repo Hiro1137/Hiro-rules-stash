@@ -1,3 +1,4 @@
+[YAML]
 name: Mihomo 分流规则转换版
 desc: 各分类直接提供 DIRECT 与独立全节点选择器，避免 include-all 忽略显式选项。
 # 使用 Stash 覆写语法；需搭配包含代理节点的主配置文件。
@@ -7,7 +8,7 @@ desc: 各分类直接提供 DIRECT 与独立全节点选择器，避免 include-
 # DNS：国内 App 使用 Real-IP，其余沿用 Fake-IP
 # ==========================================
 dns:
-  fake-ip-filter: #!append
+  fake-ip-filter+:
     # Bilibili
     - "+.bilibili.com"
     - "+.biliapi.net"
@@ -37,7 +38,7 @@ dns:
 # ==========================================
 # 代理策略组
 # ==========================================
-proxy-groups: #!replace
+proxy-groups!:
   # 默认代理可选择全部订阅节点
   - name: "🚀 默认代理"
     type: select
@@ -223,7 +224,7 @@ proxy-groups: #!replace
 # ==========================================
 # 规则提供者
 # ==========================================
-rule-providers: #!replace
+rule-providers!:
   private_domain:
     interval: 86400
     behavior: domain
@@ -451,7 +452,7 @@ rule-providers: #!replace
 # ==========================================
 # 分流规则
 # ==========================================
-rules: #!replace
+rules!:
   # 屏蔽 B 站 MCDN
   - DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT
   - DOMAIN-SUFFIX,mcdn.bilivideo.com,REJECT
