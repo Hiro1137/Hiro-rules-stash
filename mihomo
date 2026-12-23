@@ -34,6 +34,13 @@ dns:
     # Cloudflare Tunnel
     - "+.argotunnel.com"
 
+    # NetEase / 网易UU远程
+    - "+.netease.com"
+    - "+.netease.im"
+    - "+.163.com"
+    - "+.126.net"
+    - "+.127.net"
+
 # ==========================================
 # 代理策略组
 # ==========================================
@@ -435,6 +442,13 @@ rules!:
   - GEOSITE,steam@cn,DIRECT
   - DOMAIN-SUFFIX,steamserver.net,DIRECT
   - DOMAIN-SUFFIX,argotunnel.com,DIRECT
+
+  # NetEase / 网易UU远程
+  - DOMAIN-SUFFIX,netease.com,DIRECT
+  - DOMAIN-SUFFIX,netease.im,DIRECT
+  - DOMAIN-SUFFIX,163.com,DIRECT
+  - DOMAIN-SUFFIX,126.net,DIRECT
+  - DOMAIN-SUFFIX,127.net,DIRECT
 
   # ===== Unity 中国镜像：只拦截编辑器下载 =====
   - DOMAIN,download.unitychina.cn,REJECT
